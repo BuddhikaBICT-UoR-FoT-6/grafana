@@ -115,7 +115,7 @@ func (db *SQLite3) CleanDB(engine *xorm.Engine) error {
 func (db *SQLite3) TruncateDBTables(engine *xorm.Engine) error {
 	// Helper providing retry/backoff on busy/locked to reduce flakiness
 	execWithRetry := func(sess *xorm.Session, query string) error {
-		const maxAttempts = 3
+		const maxAttempts = 1
 		backoff := 100 * time.Millisecond
 		_, err := sess.Exec(query)
 		cnt := 1
